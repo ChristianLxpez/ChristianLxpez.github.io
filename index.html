@@ -1,1217 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Christian López Agardi — Computer Engineering & Business</title>
-  <link rel="icon" type="image/png" href="favicon-32x32.png">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M6Y8MH9V74"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-M6Y8MH9V74');</script>
-  <style>
-    :root {
-      --bg:#0C0C0C;--bg2:#141414;--bg3:#1A1A1A;--border:rgba(255,255,255,0.07);
-      --gold:#C9A84C;--gold-dim:#9A7A38;--gold-glow:rgba(201,168,76,0.12);
-      --text:#E8E4DC;--text2:#8A8680;--text3:#5A5650;--white:#F5F2ED;
-      --green:#2D9E6B;--green-glow:rgba(45,158,107,0.15);--green-dim:#1E7A52;
-      --serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
-      --radius:4px;--transition:0.35s cubic-bezier(0.4,0,0.2,1);
-    }
-    [data-theme="light"]{
-      --bg:#F8F5F0;--bg2:#EFEBE4;--bg3:#E6E0D6;--border:rgba(0,0,0,0.08);
-      --text:#1A1714;--text2:#6B6560;--text3:#9A9590;--gold-glow:rgba(201,168,76,0.08);--white:#1A1714;
-    }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;}
-    body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:16px;line-height:1.7;overflow-x:hidden;transition:background var(--transition),color var(--transition);}
-    a{color:var(--gold);text-decoration:none;transition:opacity 0.2s;}
-    a:hover{opacity:0.75;}
-    img{display:block;max-width:100%;}
-    ul{list-style:none;}
-
-    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
-
-    /* TOPBAR */
-    .topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:56px;background:rgba(12,12,12,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:background var(--transition);}
-    [data-theme="light"] .topbar{background:rgba(248,245,240,0.88);}
-    .topbar-logo{font-family:var(--serif);font-size:1.1rem;font-weight:300;letter-spacing:0.04em;color:var(--text);}
-    .topbar-logo span{color:var(--gold);}
-    .topbar-nav{display:flex;gap:2rem;align-items:center;}
-    .topbar-nav a{font-size:0.78rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);transition:color 0.2s;}
-    .topbar-nav a:hover{color:var(--gold);opacity:1;}
-    .topbar-right{display:flex;align-items:center;gap:1rem;}
-    .theme-btn{background:none;border:1px solid var(--border);border-radius:20px;padding:4px 12px;cursor:pointer;font-size:0.75rem;color:var(--text2);font-family:var(--sans);transition:all 0.2s;}
-    .theme-btn:hover{border-color:var(--gold);color:var(--gold);}
-    .lang-dropdown{position:relative;}
-    .lang-btn{display:flex;align-items:center;gap:6px;background:none;border:1px solid var(--border);border-radius:var(--radius);padding:5px 10px;cursor:pointer;color:var(--text2);font-family:var(--sans);font-size:0.75rem;transition:all 0.2s;}
-    .lang-btn:hover{border-color:var(--gold);color:var(--gold);}
-    .lang-btn img{border-radius:2px;}
-    .lang-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);min-width:130px;overflow:hidden;opacity:0;pointer-events:none;transform:translateY(-6px);transition:all 0.2s;}
-    .lang-dropdown.open .lang-menu{opacity:1;pointer-events:all;transform:translateY(0);}
-    .lang-menu a{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:0.82rem;color:var(--text2);transition:background 0.15s,color 0.15s;}
-    .lang-menu a:hover{background:var(--bg3);color:var(--text);opacity:1;}
-    .lang-menu img{border-radius:2px;}
-    .menu-toggle{display:none;background:none;border:none;color:var(--text2);font-size:1.3rem;cursor:pointer;}
-
-    /* HERO */
-    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8rem 2rem 4rem;position:relative;}
-    .hero::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:1px;height:80px;background:linear-gradient(to bottom,var(--gold),transparent);}
-    .hero-photo{width:180px;height:180px;border-radius:50%;border:1px solid var(--gold-dim);object-fit:cover;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.8s 0.1s forwards;box-shadow:0 0 40px var(--gold-glow);}
-
-    /* ── AVAILABILITY BADGE ── */
-    .hero-eyebrow{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;opacity:0;animation:fadeUp 0.8s 0.2s forwards;display:flex;align-items:center;justify-content:center;gap:8px;}
-    .avail-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;box-shadow:0 0 6px var(--green);animation:pulse 2s infinite;}
-    @keyframes pulse{0%,100%{box-shadow:0 0 4px var(--green);}50%{box-shadow:0 0 10px var(--green),0 0 18px var(--green-glow);}}
-
-    .hero-name{font-family:var(--serif);font-size:clamp(3rem,7vw,6rem);font-weight:180;line-height:1.05;letter-spacing:-0.01em;color:var(--white);margin-bottom:0.5rem;opacity:0;animation:fadeUp 0.8s 0.3s forwards;}
-    .hero-name .name-first{color:var(--gold);}
-    .hero-name .name-last{color:var(--white);}
-    .hero-title{font-family:var(--sans);font-size:clamp(0.85rem,1.8vw,1rem);font-weight:300;letter-spacing:0.08em;color:var(--text2);margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
-    .hero-tags{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-bottom:3rem;opacity:0;animation:fadeUp 0.8s 0.5s forwards;}
-    .hero-tag{font-size:0.72rem;font-weight:400;letter-spacing:0.06em;text-transform:uppercase;padding:5px 14px;border:1px solid var(--border);border-radius:20px;color:var(--text2);background:var(--bg2);}
-    .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 0.8s 0.6s forwards;}
-    .btn-primary{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:var(--gold);color:#0C0C0C;font-family:var(--sans);font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;border-radius:var(--radius);transition:all 0.25s;}
-    .btn-primary:hover{opacity:1;background:#e0b857;transform:translateY(-1px);}
-    .btn-outline{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border:1px solid var(--border);color:var(--text2);font-family:var(--sans);font-size:0.82rem;font-weight:400;letter-spacing:0.06em;text-transform:uppercase;border-radius:var(--radius);transition:all 0.25s;}
-    .btn-outline:hover{opacity:1;border-color:var(--gold);color:var(--gold);transform:translateY(-1px);}
-
-    /* SECTIONS */
-    section{padding:6rem 2rem;max-width:1000px;margin:0 auto;}
-    .section-label{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;}
-    .section-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.1;color:var(--white);margin-bottom:1rem;}
-    .section-title em{font-style:italic;}
-    .section-line{width:40px;height:1px;background:var(--gold);margin-bottom:3rem;}
-
-    /* ABOUT */
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
-    .about-text{font-size:0.95rem;color:var(--text2);line-height:1.85;}
-    .about-text p+p{margin-top:1.2rem;}
-    .about-text strong{color:var(--text);font-weight:500;}
-    .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-    .stat{background:var(--bg2);padding:1.5rem;transition:background 0.2s;}
-    .stat:hover{background:var(--bg3);}
-    .stat-num{font-family:var(--serif);font-size:2.2rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:0.3rem;}
-    .stat-label{font-size:0.75rem;color:var(--text3);letter-spacing:0.05em;}
-
-    /* WHAT I BUILD */
-    .build-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:1px;
-      border:1px solid var(--border);
-      border-radius:var(--radius);
-      overflow:hidden;
-    }
-
-    .build-card{
-      background:var(--bg2);
-      padding:2.25rem 2rem;
-      position:relative;
-      transition:background 0.25s;
-    }
-
-    .build-card:hover{
-      background:var(--bg3);
-    }
-
-    .build-card::before{
-      content:'';
-      position:absolute;
-      top:0;
-      left:0;
-      right:0;
-      height:2px;
-      background:linear-gradient(90deg,var(--gold),transparent);
-      opacity:0;
-      transition:opacity 0.3s;
-    }
-
-    .build-card:hover::before{
-      opacity:1;
-    }
-
-    .build-num{
-      font-family:var(--mono);
-      font-size:0.65rem;
-      color:var(--text3);
-      letter-spacing:0.1em;
-      margin-bottom:1.5rem;
-    }
-
-    .build-icon{
-      font-size:1.2rem;
-      color:var(--gold);
-      margin-bottom:1rem;
-    }
-
-    .build-title{
-      font-family:var(--sans);
-      font-size:0.72rem;
-      font-weight:500;
-      letter-spacing:0.15em;
-      text-transform:uppercase;
-      color:var(--gold);
-      margin-bottom:1rem;
-    }
-
-    .build-desc{
-      font-size:0.9rem;
-      color:var(--text2);
-      line-height:1.75;
-      max-width:280px;
-    }
-
-    @media(max-width:768px){
-      .build-grid{
-        grid-template-columns:1fr;
-      }
-
-      .build-card{
-        padding:2rem;
-      }
-
-      .build-desc{
-        max-width:none;
-      }
-    }
-
-    
-    /* SKILLS */
-    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-    .skill-group{background:var(--bg2);padding:2rem;transition:background 0.2s;}
-    .skill-group:hover{background:var(--bg3);}
-    .skill-group-icon{font-size:1.1rem;margin-bottom:0.75rem;}
-    .skill-group-title{font-family:var(--sans);font-size:0.7rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
-    .skill-pills{display:flex;flex-wrap:wrap;gap:0.4rem;}
-    .skill-pill{font-size:0.72rem;padding:3px 10px;border:1px solid var(--border);border-radius:20px;color:var(--text2);background:var(--bg);transition:all 0.2s;}
-    .skill-pill:hover{border-color:var(--gold);color:var(--gold);}
-    .skill-pill.highlight{border-color:var(--gold-dim);color:var(--gold);background:var(--gold-glow);}
-
-    /* EXPERIENCE */
-    .exp-item{display:grid;grid-template-columns:140px 1fr;gap:2rem;padding:2.5rem 0;border-bottom:1px solid var(--border);}
-    .exp-item:last-child{border-bottom:none;}
-    .exp-period{font-family:var(--mono);font-size:0.72rem;color:var(--gold);margin-bottom:0.3rem;}
-    .exp-location{font-size:0.75rem;color:var(--text3);}
-    .exp-role{font-family:var(--serif);font-size:1.4rem;font-weight:400;color:var(--white);margin-bottom:0.2rem;line-height:1.2;}
-    .exp-company{font-size:0.82rem;color:var(--text2);margin-bottom:1rem;}
-    .exp-bullets li{font-size:0.88rem;color:var(--text2);padding:0.3rem 0 0.3rem 1.2rem;position:relative;line-height:1.65;}
-    .exp-bullets li::before{content:'—';position:absolute;left:0;color:var(--gold-dim);font-size:0.75rem;}
-
-    /* PROJECTS */
-    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-    .project-card{background:var(--bg2);padding:2rem;transition:background 0.25s;position:relative;}
-    .project-card:hover{background:var(--bg3);}
-    .project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:opacity 0.3s;}
-    .project-card:hover::before{opacity:1;}
-    .project-num{font-family:var(--mono);font-size:0.65rem;color:var(--text3);margin-bottom:1.2rem;letter-spacing:0.1em;}
-    .project-name{font-family:var(--serif);font-size:1.3rem;font-weight:400;color:var(--white);margin-bottom:0.75rem;line-height:1.2;}
-    .project-desc{font-size:0.84rem;color:var(--text2);line-height:1.7;margin-bottom:1.5rem;}
-    .project-stack{display:flex;flex-wrap:wrap;gap:0.35rem;}
-    .stack-tag{font-family:var(--mono);font-size:0.65rem;padding:2px 8px;border:1px solid var(--border);border-radius:2px;color:var(--text3);}
-    .project-card-soon{opacity:0.45;}
-    .project-card-soon .project-name::after{content:' — coming soon';font-size:0.7rem;font-family:var(--mono);color:var(--gold-dim);font-style:normal;}
-
-    /* CERTIFICATIONS */
-    .cert-list{display:flex;flex-direction:column;gap:1px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-    .cert-item{display:flex;align-items:center;justify-content:space-between;background:var(--bg2);padding:1.25rem 1.75rem;transition:background 0.2s;gap:1rem;}
-    .cert-item:hover{background:var(--bg3);}
-    .cert-left{display:flex;align-items:center;gap:1rem;}
-    .cert-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;}
-    .cert-dot.progress{background:none;border:1px solid var(--gold);}
-    .cert-dot.done{background:var(--green);}
-    .cert-name{font-size:0.88rem;color:var(--text);font-weight:400;}
-    .cert-issuer{font-size:0.75rem;color:var(--text3);}
-    .cert-date{font-family:var(--mono);font-size:0.7rem;color:var(--text3);white-space:nowrap;}
-    .cert-badge{font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;padding:2px 8px;border-radius:20px;background:var(--gold-glow);border:1px solid var(--gold-dim);color:var(--gold);}
-    .cert-badge.done{background:var(--green-glow);border-color:var(--green-dim);color:var(--green);}
-
-    /* LANGUAGES */
-    .lang-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-    .lang-item{background:var(--bg2);padding:1.5rem;transition:background 0.2s;}
-    .lang-item:hover{background:var(--bg3);}
-    .lang-flag{font-size:1.6rem;margin-bottom:0.5rem;}
-    .lang-name{font-size:0.9rem;color:var(--white);font-weight:400;margin-bottom:0.2rem;}
-    .lang-level{font-size:0.72rem;color:var(--text3);}
-    .lang-bar{height:2px;background:var(--border);border-radius:1px;margin-top:0.75rem;}
-    .lang-bar-fill{height:100%;border-radius:1px;background:var(--gold);}
-
-    /* CONTACT */
-    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
-    .contact-intro{font-size:0.9rem;color:var(--text2);line-height:1.8;margin-bottom:2rem;}
-    .contact-links{display:flex;flex-direction:column;gap:0.75rem;}
-    .contact-link{display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--text2);padding:0.75rem 1rem;border:1px solid var(--border);border-radius:var(--radius);transition:all 0.2s;}
-    .contact-link:hover{opacity:1;border-color:var(--gold);color:var(--gold);background:var(--gold-glow);}
-    .contact-link i{width:16px;color:var(--gold);}
-    .contact-form{display:flex;flex-direction:column;gap:0.75rem;}
-    .form-field{display:flex;flex-direction:column;gap:0.35rem;}
-    .form-label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);}
-    .form-input,.form-textarea{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;color:var(--text);font-family:var(--sans);font-size:0.88rem;transition:border-color 0.2s;outline:none;}
-    .form-input:focus,.form-textarea:focus{border-color:var(--gold);}
-    .form-textarea{resize:vertical;min-height:100px;}
-    .form-submit{align-self:flex-start;padding:11px 28px;background:var(--gold);color:#0C0C0C;font-family:var(--sans);font-size:0.8rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;border:none;border-radius:var(--radius);cursor:pointer;transition:all 0.2s;}
-    .form-submit:hover{background:#e0b857;transform:translateY(-1px);}
-    .form-success{font-size:0.82rem;color:var(--gold);margin-top:0.5rem;display:none;}
-
-    /* CALENDLY */
-    .calendly-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:1rem;}
-
-    /* FOOTER */
-    footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);font-size:0.75rem;color:var(--text3);letter-spacing:0.05em;}
-    .full-divider{border:none;border-top:1px solid var(--border);margin:0;}
-
-    /* ANIMATIONS */
-    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
-    .reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s,transform 0.7s;}
-    .reveal.visible{opacity:1;transform:translateY(0);}
-
-    /* RESPONSIVE */
-    @media(max-width:768px){
-      .topbar-nav{display:none;}
-      .topbar-nav.open{display:flex;flex-direction:column;position:fixed;top:56px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:1.5rem;gap:1.2rem;z-index:99;}
-      .menu-toggle{display:block;}
-      .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem;}
-      .skills-grid{grid-template-columns:1fr;}
-      .exp-item{grid-template-columns:1fr;gap:0.5rem;}
-      .about-stats{grid-template-columns:1fr 1fr;}
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christian López Agardi | AI Solutions &amp; Automation</title>
+  <meta name="description" content="Christian López Agardi, Berlin-based Computer Engineering and Business graduate. Selected work in data pipelines, workflow automation and AI applications.">
+  <meta property="og:title" content="Christian López Agardi | AI Solutions &amp; Automation">
+  <meta property="og:description" content="Explore my work in data pipelines, workflow automation and AI applications.">
+  <link rel="icon" href="favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
 </head>
 <body>
-
   <header class="topbar">
-    <div class="topbar-logo">C<span>.</span>López Agardi</div>
-    <nav class="topbar-nav" id="nav-links">
-      <a href="#about" id="nav-about">About</a>
-      <a href="#build" id="nav-build">What I Build</a>
-      <a href="#skills" id="nav-skills">Skills</a>
-      <a href="#experience" id="nav-experience">Experience</a>
-      <a href="#projects" id="nav-projects">Projects</a>
-      <a href="#contact" id="nav-contact">Contact</a>
-    </nav>
-    <div class="topbar-right">
-      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀ Light</button>
-      <div class="lang-dropdown" id="langDropdown">
-        <button class="lang-btn" id="lang-btn" onclick="toggleLang(event)">
-          <img id="current-flag" src="https://flagcdn.com/gb.svg" alt="EN" width="20" height="14">
-          <i class="fas fa-chevron-down" style="font-size:9px;"></i>
-        </button>
-        <div class="lang-menu" id="lang-menu">
-          <a href="#" onclick="setLanguage('en');return false;"><img src="https://flagcdn.com/gb.svg" width="18"> English</a>
-          <a href="#" onclick="setLanguage('es');return false;"><img src="https://flagcdn.com/es.svg" width="18"> Español</a>
-          <a href="#" onclick="setLanguage('hu');return false;"><img src="https://flagcdn.com/hu.svg" width="18"> Magyar</a>
-          <a href="#" onclick="setLanguage('de');return false;"><img src="https://flagcdn.com/de.svg" width="18"> Deutsch</a>
-        </div>
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home">C. López Agardi</a>
+      <nav aria-label="Portfolio">
+        <a href="#experience" data-es="Experiencia" data-de="Berufserfahrung" data-hu="Szakmai tapasztalat">Experience</a>
+        <a href="#projects" data-es="Proyectos" data-de="Projekte" data-hu="Projektek">Projects</a>
+        <a href="#contact" data-es="Contacto" data-de="Kontakt" data-hu="Kapcsolat">Contact</a>
+      </nav>
+      <div class="preferences">
+        <a id="nav-cv" href="resume.pdf">CV</a>
+        <button id="theme" type="button" aria-label="Light theme" hidden>☀</button>
+        <label class="sr-only" for="language" data-es="Idioma" data-de="Sprache" data-hu="Nyelv">Language</label>
+        <select id="language" hidden>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="de">DE</option>
+          <option value="hu">HU</option>
+        </select>
       </div>
-      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
     </div>
   </header>
 
-  <section class="hero" id="hero">
-    <img src="yo-perfil3.png" alt="Christian López Agardi" class="hero-photo"/>
-    <p class="hero-eyebrow" id="hero-eyebrow">
-      <span class="avail-dot"></span>
-      <span id="eyebrow-text">Available now</span>
-    </p>
-    <h1 class="hero-name" id="hero-name">
-      <span class="name-first">Christian</span> <span class="name-last">López Agardi</span>
-    </h1>
-    <p class="hero-title" id="hero-title">Computer Engineering & Business · IT · Software · Automation</p>
-    <div class="hero-tags">
-      <span class="hero-tag">Python Automation</span>
-      <span class="hero-tag">Software Development</span>
-      <span class="hero-tag">Data Processing</span>
-      <span class="hero-tag">APIs & Integrations</span>
-      <span class="hero-tag">IT Solutions</span>
-      <span class="hero-tag">AI Solutions — Learning & Projects</span>
-    </div>
-    <div class="hero-ctas">
-      <a href="resume.pdf" download class="btn-primary" id="btn-resume"><i class="fas fa-download"></i> Download CV</a>
-      <a href="#contact" class="btn-outline" id="btn-contact-hero"><i class="fas fa-paper-plane"></i> Get in touch</a>
-    </div>
-  </section>
-
-  <hr class="full-divider">
-
-  <section id="about" class="reveal">
-    <p class="section-label" id="label-about">About</p>
-    <h2 class="section-title" id="title-about">Practical technology for <em>real problems.</em></h2>
-    <div class="section-line"></div>
-    <div class="about-grid">
-      <div class="about-text" id="about-text">
-        <p>I have a background in <strong>Computer Engineering and Business Administration</strong>, combining technical knowledge with a business-oriented approach to problem-solving.</p>
-        <p>My experience includes <strong>Python automation, data processing and application development</strong>, with a focus on practical solutions and workflow improvements.</p>
-        <p>My current learning focus is <strong>AI Solutions and Workflow Automation</strong>. I am strengthening my skills in AI applications, APIs, LLMs and automation tools through structured learning and independent projects.</p>
-        <p>At INHUB, I gained hands-on experience with <strong>Python-based data pipelines, web scraping, ETL workflows and MySQL</strong>. I have also worked on application development through PawLife.</p>
-        <p>Based in Berlin, I am interested in opportunities where I can contribute to reliable IT systems, software improvements and process automation while continuing to grow professionally.</p>
-      </div>
-      <div class="about-stats">
-        <div class="stat"><div class="stat-num">2+</div><div class="stat-label" id="stat1">Years in data automation (INHUB)</div></div>
-        <div class="stat"><div class="stat-num">2</div><div class="stat-label" id="stat2">Degrees: CE + Business</div></div>
-        <div class="stat"><div class="stat-num">5</div><div class="stat-label" id="stat3">Languages spoken</div></div>
-        <div class="stat"><div class="stat-num">4</div><div class="stat-label" id="stat4">Certifications</div></div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="full-divider">
-
-  <section id="certifications" class="reveal">
-    <p class="section-label" id="label-cert">Certifications</p>
-    <h2 class="section-title" id="title-cert">Always <em>learning.</em></h2>
-    <div class="section-line"></div>
-    <div class="cert-list">
-
-      <div class="cert-item">
-        <div class="cert-left">
-          <div class="cert-dot done"></div>
-          <div>
-            <div class="cert-name" id="cert4-name">First Certificate in English (B2)</div>
-            <div class="cert-issuer">Cambridge</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:0.75rem;">
-          <span class="cert-badge done" id="badge-finished2">Completed</span>
-          <div class="cert-date">2019</div>
-        </div>
-      </div>
-
-      <div class="cert-item">
-        <div class="cert-left">
-          <div class="cert-dot done"></div>
-          <div>
-            <div class="cert-name" id="cert1-name">No-Code AI Agent Builder - n8n</div>
-            <div class="cert-issuer">Simplilearn</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:0.75rem;">
-          <span class="cert-badge done" id="badge-finished">Completed</span>
-          <div class="cert-date">2025</div>
-        </div>
-      </div>
-
-      <div class="cert-item">
-        <div class="cert-left">
-          <div class="cert-dot done"></div>
-          <div>
-            <div class="cert-name" id="cert2-name">Microsoft Power BI Data Analyst Professional Certificate</div>
-            <div class="cert-issuer">Coursera / Microsoft</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:0.75rem;">
-          <span class="cert-badge done" id="badge-finished">Completed</span>
-          <div class="cert-date">2026</div>
-        </div>
-      </div>
-
-      <div class="cert-item">
-        <div class="cert-left">
-          <div class="cert-dot done"></div>
-          <div>
-            <div class="cert-name" id="cert5-name">Python Programming Fundamentals Specialization</div>
-            <div class="cert-issuer">Coursera / Madecraft</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:0.75rem;">
-          <span class="cert-badge done" id="badge-finished">Completed</span>
-          <div class="cert-date">2026</div>
-        </div>
-      </div>
-
-      <div class="cert-item">
-        <div class="cert-left">
-          <div class="cert-dot done"></div>
-          <div>
-            <div class="cert-name" id="cert6-name">AI Automation with n8n</div>
-            <div class="cert-issuer">Coursera / LearnKartS</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:0.75rem;">
-          <span class="cert-badge done" id="badge-finished">Completed</span>
-          <div class="cert-date">2026</div>
-        </div>
-      </div>
-
-      <div class="cert-item">
-        <div class="cert-left">
-          <div class="cert-dot progress"></div>
-          <div>
-            <div class="cert-name" id="cert3-name">Expert in Energy Management</div>
-            <div class="cert-issuer">AENOR</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:0.75rem;">
-          <span class="cert-badge" id="badge-planned">In progress</span>
-          <div class="cert-date">November 2026</div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <hr class="full-divider">
-
-  <section id="build" class="reveal">
-    <p class="section-label" id="label-build">What I Build</p>
-    <h2 class="section-title" id="title-build">From technical skills to <em>useful solutions.</em></h2>
-    <div class="section-line"></div>
-
-    <div class="build-grid">
-
-      <div class="build-card">
-        <div class="build-num">01</div>
-        <div class="build-icon">🤖</div>
-        <div class="build-title" id="build1-title">Automation & Data</div>
-        <div class="build-desc" id="build1-desc">
-          Build Python-based data workflows and explore ways to reduce repetitive manual work.
-        </div>
-      </div>
-
-      <div class="build-card">
-        <div class="build-num">02</div>
-        <div class="build-icon">🛠️</div>
-        <div class="build-title" id="build2-title">Software & IT Solutions</div>
-        <div class="build-desc" id="build2-desc">
-          Develop application projects, troubleshoot technical issues and turn practical requirements into software improvements.
-        </div>
-      </div>
-
-      <div class="build-card">
-        <div class="build-num">03</div>
-        <div class="build-icon">⚡</div>
-        <div class="build-title" id="build3-title">AI Solutions</div>
-        <div class="build-desc" id="build3-desc">
-          Explore practical uses of AI, APIs and workflow automation through independent learning and projects.
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <hr class="full-divider">
-
-  <section id="experience" class="reveal">
-    <p class="section-label" id="label-exp">Experience</p>
-    <h2 class="section-title" id="title-exp">Work &amp; <em>experience.</em></h2>
-    <div class="section-line"></div>
-    <div class="exp-item">
-      <div class="exp-meta">
-        <div class="exp-period">2022 — 2024</div>
-        <div class="exp-location">Alicante · Hybrid</div>
-      </div>
+  <main id="home">
+    <section class="wrap hero" aria-labelledby="name">
       <div>
-        <div class="exp-role" id="exp0-role">Data &amp; Automation Engineer</div>
-        <div class="exp-company">INHUB</div>
-        <ul class="exp-bullets" id="exp0-bullets">
-          <li>Built automated Python data pipelines using Selenium and BeautifulSoup to extract, process and structure data from multiple web sources and file formats.</li>
-          <li>Designed ETL workflows to clean, transform and standardize large datasets used in AI driven forecasting and business analysis.</li>
-          <li>Automated recurring data collection and processing workflows running on remote servers, eliminating manual intervention and improving reliability of daily operations.</li>
-          <li>Integrated automated data pipelines with MySQL databases and Excel reporting systems, maintaining continuously updated historical datasets for business decision making.</li>
-          <li>Worked across technical and business contexts, translating changing requirements into practical data and automation solutions and coordinating with management, clients and technical teams.</li>
+        <p class="eyebrow location">Berlin, Germany</p>
+        <h1 id="name">Christian López Agardi</h1>
+        <p class="hero-title" data-es="Ingeniería Informática y ADE · Soluciones de IA y automatización" data-de="Informatik &amp; BWL &#183; KI-L&#246;sungen &amp; Automatisierung" data-hu="Informatika &#233;s &#252;zleti menedzsment &#183; MI-megold&#225;sok &#233;s automatiz&#225;l&#225;s">Computer Engineering &amp; Business · AI Solutions &amp; Automation</p>
+        <p class="intro" data-es="En INHUB automaticé la recogida y el procesamiento diario de datos para el equipo de negocio. Ahora desarrollo herramientas propias que conectan APIs, flujos de trabajo e IA." data-de="Bei INHUB habe ich die t&#228;gliche Datenerfassung und -verarbeitung f&#252;r das Business-Team automatisiert. Heute entwickle ich eigene Tools, die APIs, Workflows und KI verbinden." data-hu="Az INHUB-n&#225;l automatiz&#225;ltam az &#252;zleti csapat napi adatgyűjt&#233;s&#233;t &#233;s adatfeldolgoz&#225;s&#225;t. Jelenleg API-kat, munkafolyamatokat &#233;s mesters&#233;ges intelligenci&#225;t &#246;sszekapcsol&#243; saj&#225;t eszk&#246;z&#246;ket fejlesztek.">At INHUB, I automated daily data collection and processing for the business team. I now build my own tools that connect APIs, workflows and AI.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects" data-es="Ver proyectos" data-de="Projekte ansehen" data-hu="Projektek megtekint&#233;se">View projects</a>
+          <a class="button" id="hero-cv" href="resume.pdf" download data-es="Descargar CV" data-de="Lebenslauf herunterladen" data-hu="&#214;n&#233;letrajz let&#246;lt&#233;se">Download CV</a>
+        </div>
+        <div class="text-links">
+          <a href="https://www.linkedin.com/in/christian-l%C3%B3pez-agardi-957240212/">LinkedIn</a>
+          <a href="mailto:lopezagardi@gmail.com" data-es="Correo" data-de="E-Mail" data-hu="E-mail">Email</a>
+        </div>
+      </div>
+      <img class="portrait" src="images/portfolio-portrait.jpg" alt="Christian López Agardi">
+    </section>
+
+    <section class="wrap section" id="experience">
+      <h2 data-es="Experiencia" data-de="Berufserfahrung" data-hu="Szakmai tapasztalat">Experience</h2>
+      <article class="experience">
+        <div>
+          <p class="eyebrow">INHUB</p>
+          <p class="muted">2022–2024 · Alicante</p>
+        </div>
+        <div>
+          <h3 data-es="Ingeniero de datos y automatización" data-de="Data &amp; Automation Engineer" data-hu="Adat- &#233;s automatiz&#225;l&#225;si m&#233;rn&#246;k">Data &amp; Automation Engineer</h3>
+          <ul class="experience-list">
+            <li data-es="Desarrollé pipelines en Python para recopilar datos de distintas fuentes web y formatos de archivo." data-de="Ich entwickelte Python-Pipelines zur Datenerfassung aus verschiedenen Webquellen und Dateiformaten." data-hu="Python-alap&#250; adatfolyamokat fejlesztettem k&#252;l&#246;nb&#246;ző webes forr&#225;sok &#233;s f&#225;jlform&#225;tumok feldolgoz&#225;s&#225;hoz.">Built Python pipelines to collect data from multiple web sources and file formats.</li>
+            <li data-es="Automaticé la recogida y limpieza diaria de datos en servidores remotos y consolidé el histórico en MySQL." data-de="Ich automatisierte die t&#228;gliche Erfassung und Bereinigung auf Remote-Servern und f&#252;hrte historische Daten in MySQL zusammen." data-hu="T&#225;voli szervereken automatiz&#225;ltam a napi adatgyűjt&#233;st &#233;s adattiszt&#237;t&#225;st, a kor&#225;bbi adatokat pedig MySQL-ben egyes&#237;tettem.">Automated daily collection and cleaning on remote servers and consolidated historical data in MySQL.</li>
+            <li data-es="Integré los datos procesados con informes de Excel para análisis de negocio y preparación de datos para previsiones." data-de="Ich band die aufbereiteten Daten an Excel-Berichte an und stellte Datens&#228;tze f&#252;r Prognosen bereit." data-hu="A feldolgozott adatokat Excel-riportokhoz kapcsoltam, &#233;s előrejelz&#233;sekhez k&#233;sz&#237;tettem elő adat&#225;llom&#225;nyokat.">Connected processed data to Excel reporting for business analysis and prepared datasets for forecasting.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap section" id="projects">
+      <h2 data-es="Proyectos seleccionados" data-de="Ausgew&#228;hlte Projekte" data-hu="V&#225;logatott projektek">Selected projects</h2>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <p class="eyebrow" data-es="Automatización en uso" data-de="Automatisierung im Einsatz" data-hu="Haszn&#225;latban l&#233;vő automatiz&#225;l&#225;s">Automation in use</p>
+          <h3>Job Finder Agent</h3>
+          <p data-es="Desarrollé una automatización personal que detecta ofertas nuevas, les asigna una puntuación según el encaje y envía un resumen diario por correo. Una hoja registra las ofertas y cuándo se notificaron para evitar repetirlas." data-de="Ich habe einen Workflow entwickelt, der neue Stellenangebote findet, ihre Eignung bewertet und t&#228;glich eine E-Mail-&#220;bersicht verschickt. Eine Tabelle speichert Angebote und Versanddaten, um Mehrfachmeldungen zu vermeiden." data-hu="Egy saj&#225;t automatiz&#225;l&#225;st k&#233;sz&#237;tettem, amely &#250;j &#225;ll&#225;sokat keres, pontozza az illeszked&#233;s&#252;ket, &#233;s napi e-mailes &#246;sszefoglal&#243;t k&#252;ld. Egy t&#225;bl&#225;zat r&#246;gz&#237;ti a hirdet&#233;seket &#233;s az &#233;rtes&#237;t&#233;sek d&#225;tum&#225;t az ism&#233;tl&#233;sek elker&#252;l&#233;s&#233;re.">I built a personal automation that finds new job listings, scores them for fit and sends a daily email digest. A spreadsheet tracks listings and notification dates to avoid sending duplicates.</p>
+          <p data-es="Esta versión usa una fuente. La siguiente incorporará más fuentes y un panel web para consultar, guardar o descartar ofertas y abrir la candidatura desde la misma página." data-de="Diese Version nutzt eine Quelle. Geplant sind weitere Quellen und ein Web-Dashboard zum Durchsuchen, Speichern und Ausblenden von Stellen sowie zum &#214;ffnen der Bewerbung." data-hu="Ez a verzi&#243; egy forr&#225;st haszn&#225;l. A k&#246;vetkező v&#225;ltozatban tov&#225;bbi forr&#225;sok &#233;s egy webes fel&#252;let kap helyet, ahol az aj&#225;nlatokat &#225;t lehet n&#233;zni, menteni vagy elrejteni, illetve megnyitni a jelentkez&#233;si oldalt.">This version uses one source. The next iteration will add more sources and a web dashboard to browse, save or dismiss listings and open the application from the same page.</p>
+          <p class="stack">Google Apps Script · Google Sheets · Gmail</p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <a href="images/job-finder-email.png"><img src="images/job-finder-email.png" width="551" height="595" loading="lazy" alt="Sample job digest with role details, fit notes and application links" data-alt-es="Correo de ofertas con información del puesto, notas sobre el encaje y enlaces de candidatura"></a>
+            <figcaption data-es="Correo recibido · Ver captura" data-de="Empfangene E-Mail &#183; Screenshot &#246;ffnen" data-hu="Be&#233;rkezett e-mail &#183; K&#233;pernyők&#233;p megnyit&#225;sa">Received email · Open screenshot</figcaption>
+          </figure>
+          <figure>
+            <a href="images/job-finder-inbox.png"><img src="images/job-finder-inbox.png" width="760" height="102" loading="lazy" alt="Two job digest emails in the inbox" data-alt-es="Dos resúmenes de ofertas en la bandeja de entrada"></a>
+            <figcaption data-es="Notificaciones en la bandeja de entrada" data-de="Benachrichtigungen im Posteingang" data-hu="&#201;rtes&#237;t&#233;sek a be&#233;rkezett levelek k&#246;z&#246;tt">Inbox notifications</figcaption>
+          </figure>
+          <figure>
+            <a href="images/job-finder-sheet.png"><img src="images/job-finder-sheet.png" width="554" height="401" loading="lazy" alt="Cropped tracking sheet showing score, fit and points to check" data-alt-es="Recorte de la hoja de seguimiento con puntuación, encaje y aspectos que revisar"></a>
+            <figcaption data-es="Detalle de la hoja de seguimiento" data-de="Ausschnitt aus der &#220;bersichtstabelle" data-hu="R&#233;szlet a nyilv&#225;ntart&#225;si t&#225;bl&#225;zatb&#243;l">Tracking sheet excerpt</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <div class="project-grid">
+        <article class="card">
+          <p class="eyebrow" data-es="Caso profesional · INHUB" data-de="Berufliches Projekt &#183; INHUB" data-hu="Szakmai projekt &#183; INHUB">Professional case · INHUB</p>
+          <h3 data-es="Pipeline de datos automatizado" data-de="Automatisierte Datenpipeline" data-hu="Automatiz&#225;lt adatfolyam">Automated Data Pipeline</h3>
+          <p data-es="Un flujo diario convertía datos de distintas fuentes en un histórico consultable para el equipo de negocio." data-de="Ein t&#228;glicher Workflow f&#252;hrte Daten aus mehreren Quellen zu einem historischen Datenbestand f&#252;r das Business-Team zusammen." data-hu="Egy naponta fut&#243; folyamat t&#246;bb forr&#225;s adatait egyes&#237;tette, &#237;gy az &#252;zleti csapat kor&#225;bbi adatokat is elemezhetett.">A daily workflow turned data from multiple sources into a historical dataset the business team could use.</p>
+          <ol class="pipeline" aria-label="Pipeline">
+            <li data-es="Extracción web" data-de="Web-Datenerfassung" data-hu="Webes adatgyűjt&#233;s">Web extraction</li>
+            <li data-es="Limpieza con Python" data-de="Python-ETL" data-hu="Python ETL">Python ETL</li>
+            <li>MySQL</li>
+            <li>Excel</li>
+          </ol>
+          <p class="stack">Python · Selenium · BeautifulSoup · MySQL</p>
+        </article>
+
+        <article class="card">
+          <p class="eyebrow" data-es="En desarrollo" data-de="In Entwicklung" data-hu="Fejleszt&#233;s alatt">In development</p>
+          <h3 data-es="Asistente personal por WhatsApp" data-de="Pers&#246;nlicher WhatsApp-Assistent" data-hu="Szem&#233;lyes WhatsApp-asszisztens">Personal WhatsApp Assistant</h3>
+          <p data-es="Estoy desarrollando un asistente que recibe audios o mensajes en WhatsApp y los convierte en acciones. El primer flujo se centrará en crear un evento en el calendario y configurar recordatorios." data-de="Ich entwickle einen Assistenten, der WhatsApp-Sprachnachrichten und Texte in Aktionen umsetzt. Der erste Workflow soll Kalendereintr&#228;ge und Erinnerungen erstellen." data-hu="Egy olyan asszisztenst fejlesztek, amely WhatsApp-hang&#252;zenetekből &#233;s sz&#246;vegekből v&#233;gez el feladatokat. Az első folyamat napt&#225;resem&#233;nyek l&#233;trehoz&#225;s&#225;ra &#233;s eml&#233;keztetők be&#225;ll&#237;t&#225;s&#225;ra szolg&#225;l majd.">I’m building an assistant that turns WhatsApp voice notes and messages into actions. The first workflow will focus on creating a calendar event and setting reminders.</p>
+          <div class="video-placeholder">
+            <span class="play-icon" aria-hidden="true">▷</span>
+            <span data-es="Vídeo de la demo pendiente" data-de="Demo-Video in Vorbereitung" data-hu="A bemutat&#243;vide&#243; k&#233;sz&#252;l">Demo video pending</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="eyebrow" data-es="MVP · Demo pendiente" data-de="MVP &#183; Demo in Vorbereitung" data-hu="MVP &#183; Bemutat&#243; k&#233;sőbb">MVP · Demo pending</p>
+          <h3>PawLife</h3>
+          <p data-es="App móvil de bienestar para mascotas que desarrollé como proyecto de fin de grado. Implementé registro, perfiles, subida de imágenes y una integración con IA. También preparé la estrategia de lanzamiento y las previsiones financieras." data-de="Eine App rund um das Wohlbefinden von Haustieren, die ich als Abschlussprojekt entwickelt habe. Ich implementierte Registrierung, Profile, Bild-Uploads und eine KI-Integration. Au&#223;erdem erarbeitete ich die Markteinf&#252;hrungsstrategie und Finanzprognosen." data-hu="A diplomamunk&#225;mk&#233;nt fejlesztett kis&#225;llatgondoz&#225;si alkalmaz&#225;s. Regisztr&#225;ci&#243;t, profilokat, k&#233;pfelt&#246;lt&#233;st &#233;s MI-integr&#225;ci&#243;t val&#243;s&#237;tottam meg. Emellett elk&#233;sz&#237;tettem a piacra l&#233;p&#233;si strat&#233;gi&#225;t &#233;s a p&#233;nz&#252;gyi előrejelz&#233;seket.">A mobile pet wellbeing app I built for my final degree project. I implemented registration, profiles, image uploads and an AI integration. I also prepared the go-to-market strategy and financial projections.</p>
+          <p class="stack">React Native · Expo · Node.js · Firebase · Groq</p>
+          <figure class="pawlife-preview">
+            <a href="images/page1.PNG"><img src="images/pawlife-preview.jpg" width="1125" height="2436" loading="lazy" alt="PawLife MVP welcome screen" data-alt-es="Pantalla de bienvenida del MVP de PawLife"></a>
+            <figcaption data-es="Pantalla de bienvenida del MVP · Ver captura" data-de="Startbildschirm des MVP · Screenshot öffnen" data-hu="Az MVP nyitóképernyője · Képernyőkép megnyitása">MVP welcome screen · Open screenshot</figcaption>
+          </figure>
+        </article>
+
+        <article class="card">
+          <p class="eyebrow" data-es="Prototipo" data-de="Prototyp" data-hu="Protot&#237;pus">Prototype</p>
+          <h3>Business Process Analyzer</h3>
+          <p data-es="Un prototipo en Python que toma una descripción de un proceso de negocio y genera recomendaciones estructuradas sobre qué tareas se podrían automatizar." data-de="Ein Python-Prototyp, der aus der Beschreibung eines Gesch&#228;ftsprozesses strukturierte Vorschl&#228;ge zur Automatisierung einzelner Aufgaben ableitet." data-hu="Python-protot&#237;pus, amely egy &#252;zleti folyamat le&#237;r&#225;sa alapj&#225;n struktur&#225;lt javaslatokat ad az automatiz&#225;lhat&#243; feladatokra.">A Python prototype that takes a business process description and returns structured recommendations on which tasks could be automated.</p>
+          <p class="stack">Python · Gemini API · JSON</p>
+          <a class="project-link" href="proyectos/demo1/" data-es="Ver caso y capturas ↗" data-de="Fallstudie und Screenshots ansehen ↗" data-hu="Esettanulm&#225;ny &#233;s k&#233;pernyők&#233;pek ↗">View case study and screenshots ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section credentials" id="education">
+      <h2 data-es="Formación e idiomas" data-de="Ausbildung &amp; Sprachen" data-hu="Tanulm&#225;nyok &#233;s nyelvek">Education &amp; languages</h2>
+      <div>
+        <h3 data-es="Titulación y certificados" data-de="Abschl&#252;sse &amp; Zertifikate" data-hu="Diplom&#225;k &#233;s tan&#250;s&#237;tv&#225;nyok">Degrees &amp; certificates</h3>
+        <ul class="plain-list">
+          <li data-es="Doble grado en Ingeniería Informática y ADE" data-de="Doppelabschluss in Informatik und Betriebswirtschaft" data-hu="Kettős diploma informatik&#225;b&#243;l &#233;s &#252;zleti menedzsmentből">Double degree in Computer Engineering and Business Administration</li>
+          <li data-es="Experto en Gestión Energética · AENOR · 2026" data-de="Experte f&#252;r Energiemanagement &#183; AENOR &#183; 2026" data-hu="Energiagazd&#225;lkod&#225;si szak&#233;rtő &#183; AENOR &#183; 2026">Expert in Energy Management · AENOR · 2026</li>
+          <li>Microsoft Power BI Data Analyst Professional Certificate · 2026</li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <hr class="full-divider">
-
-  <section id="skills" class="reveal">
-    <p class="section-label" id="label-skills">Skills</p>
-    <h2 class="section-title" id="title-skills">Technical <em>toolkit.</em></h2>
-    <div class="section-line"></div>
-    <div class="skills-grid">
-
-      <div class="skill-group">
-        <div class="skill-group-icon">🧠</div>
-        <div class="skill-group-title" id="skill-t1"> AI & Automation </div>
-
-        <div class="skill-pills">
-          <span class="skill-pill highlight">AI Agents</span>
-          <span class="skill-pill highlight">n8n</span>
-          <span class="skill-pill highlight">LLM APIs</span>
-          <span class="skill-pill highlight">Workflow Automation</span>
-          <span class="skill-pill">API Integrations</span>
-          <span class="skill-pill">Webhooks</span>
-          <span class="skill-pill">RAG</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-icon">⚙️</div>
-        <div class="skill-group-title" id="skill-t2"> Software Engineering </div>
-
-        <div class="skill-pills">
-          <span class="skill-pill highlight">Python</span>
-          <span class="skill-pill">JavaScript</span>
-          <span class="skill-pill">Node.js</span>
-          <span class="skill-pill">React</span>
-          <span class="skill-pill">REST APIs</span>
-          <span class="skill-pill">Selenium</span>
-          <span class="skill-pill">Git</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-icon">📊</div>
-        <div class="skill-group-title" id="skill-t3"> Data & Intelligence </div>
-
-        <div class="skill-pills">
-          <span class="skill-pill highlight">SQL</span>
-          <span class="skill-pill">Power BI</span>
-          <span class="skill-pill">DAX</span>
-          <span class="skill-pill">ETL</span>
-          <span class="skill-pill">MySQL</span>
-          <span class="skill-pill">Excel</span>
-          <span class="skill-pill">Data Modeling</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-icon">💼</div>
-        <div class="skill-group-title" id="skill-t4"> Business & Solutions </div>
-
-        <div class="skill-pills">
-          <span class="skill-pill highlight">Business Analysis</span>
-          <span class="skill-pill highlight">Process Design</span>
-          <span class="skill-pill">Requirements Analysis</span>
-          <span class="skill-pill">KPI Tracking</span>
-          <span class="skill-pill">Product Thinking</span>
-          <span class="skill-pill">Market Analysis</span>
-          <span class="skill-pill">Cross-functional Teams</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="full-divider">
-
-  <section id="projects" class="reveal">
-    <p class="section-label" id="label-proj">Projects</p>
-    <h2 class="section-title" id="title-proj">Things I've <em>built.</em></h2>
-    <div class="section-line"></div>
-    <div class="projects-grid">
-
-      <!-- Nueva tarjeta de prueba -->
-      <a href="proyectos/demo1/index.html" class="project-card">
-        <div class="project-num">01</div>
-
-        <div class="project-name">Business Process Analyzer — AI Project</div>
-
-        <div class="project-desc">Independent project exploring how Python and the Google Gemini API can help analyse business workflows and identify potential automation opportunities. The project focuses on implementation, testing and validating the usefulness of AI-generated recommendations.</div>
-
-        <div class="project-stack">
-          <span class="stack-tag">Python</span>
-          <span class="stack-tag">Gemini API</span>
-          <span class="stack-tag">AI Agents</span>
-          <span class="stack-tag">JSON</span>
-          <span class="stack-tag">Automation</span>
-        </div>
-      </a>
-
-      <!-- Tarjetas de proyectos -->
-      <div class="project-card">
-        <div class="project-num">02</div>
-        <div class="project-name">Workflow Automation — Practice Projects</div>
-        <div class="project-desc">Independent learning and practice around workflow automation, APIs and AI tools. This section will be updated as individual workflows are implemented and tested.</div>
-        <div class="project-stack"><span class="stack-tag">n8n</span><span class="stack-tag">Claude API</span><span class="stack-tag">Webhooks</span><span class="stack-tag">AI Agents</span><span class="stack-tag">Automation</span></div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-num">03</div>
-        <div class="project-name" id="proj1-name">Automated Data Pipeline</div>
-        <div class="project-desc" id="proj1-desc">Engineered a daily automated pipeline extracting structured data from multiple web sources using Python. Eliminated manual processing, centralized multi-year data into MySQL, and improved decision-making speed and accuracy for the business team.</div>
-        <div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">Selenium</span><span class="stack-tag">BeautifulSoup</span><span class="stack-tag">MySQL</span><span class="stack-tag">Excel</span></div>
-      </div>
-
-      <div class="project-card project-card-soon">
-        <div class="project-num">04</div>
-        <div class="project-name" id="proj2-name">PawLife — FullStack Product & AI Application</div>
-        <div class="project-desc" id="proj2-desc">Hybrid mobile app focused on pet wellbeing, featuring AI personalized health plans. Architected the full data layer with Firebase Firestore. Solely responsible for both full stack technical development and end-to-end business strategy including financial projections and go to market plan.</div>
-        <div class="project-stack"><span class="stack-tag">Node.js</span><span class="stack-tag">Expo</span><span class="stack-tag">Firebase</span><span class="stack-tag">NoSQL</span><span class="stack-tag">AI</span></div>
-      </div>
-
-      <div class="project-card project-card-soon">
-        <div class="project-num">05</div>
-        <div class="project-name" id="proj3-name">AI Energy Auditor</div>
-        <div class="project-desc" id="proj3-desc"></div>
-        <div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">LLM</span><span class="stack-tag">RAG</span><span class="stack-tag">Energy Data</span><span class="stack-tag">Automation</span></div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <hr class="full-divider">
-
-  <section id="languages" class="reveal">
-    <p class="section-label" id="label-lang">Languages</p>
-    <h2 class="section-title" id="title-lang">Speaking your <em>language.</em></h2>
-    <div class="section-line"></div>
-    <div class="lang-grid" id="lang-grid">
-      <div class="lang-item"><div class="lang-flag">🇪🇸</div><div class="lang-name" id="lang1-name">Spanish</div><div class="lang-level" id="lang1-level">Native</div><div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div></div>
-      <div class="lang-item"><div class="lang-flag">🇭🇺</div><div class="lang-name" id="lang2-name">Hungarian</div><div class="lang-level" id="lang2-level">Bilingual</div><div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div></div>
-      <div class="lang-item"><div class="lang-flag">🇬🇧</div><div class="lang-name" id="lang3-name">English</div><div class="lang-level" id="lang3-level">B2 – Cambridge First</div><div class="lang-bar"><div class="lang-bar-fill" style="width:75%"></div></div></div>
-      <div class="lang-item"><div class="lang-flag">🇩🇪</div><div class="lang-name" id="lang4-name">German</div><div class="lang-level" id="lang4-level">A2</div><div class="lang-bar"><div class="lang-bar-fill" style="width:25%"></div></div></div>
-      <div class="lang-item"><div class="lang-flag">🇫🇷</div><div class="lang-name" id="lang5-name">French</div><div class="lang-level" id="lang5-level">A2</div><div class="lang-bar"><div class="lang-bar-fill" style="width:25%"></div></div></div>
-    </div>
-  </section>
-
-  <hr class="full-divider">
-
-  <section id="contact" class="reveal">
-    <p class="section-label" id="label-contact">Contact</p>
-    <h2 class="section-title" id="title-contact">Let's <em>talk.</em></h2>
-    <div class="section-line"></div>
-    <div class="contact-grid">
       <div>
-        <p class="contact-intro" id="contact-intro">
-        Interested in opportunities in IT, software development, technical operations and automation. Berlin-based and motivated to solve practical problems, learn new tools and improve systems and processes.
-        </p>
-        <div class="contact-links">
-          <a href="mailto:lopezagardi@gmail.com" class="contact-link"><i class="fas fa-envelope"></i> lopezagardi@gmail.com</a>
-          <a href="https://www.linkedin.com/in/christian-l%C3%B3pez-agardi-957240212/" target="_blank" class="contact-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
-          <a href="https://christianlxpez.github.io/" target="_blank" class="contact-link"><i class="fas fa-globe"></i> christianlxpez.github.io</a>
-          <a href="resume.pdf" download class="contact-link"><i class="fas fa-file-alt"></i> <span id="cv-link-text">Download CV</span></a>
-        </div>
+        <h3 data-es="Idiomas" data-de="Sprachen" data-hu="Nyelvek">Languages</h3>
+        <ul class="plain-list">
+          <li data-es="Español · Nativo" data-de="Spanisch &#183; Muttersprache" data-hu="Spanyol &#183; Anyanyelv">Spanish · Native</li>
+          <li data-es="Húngaro · Bilingüe" data-de="Ungarisch &#183; Zweisprachig" data-hu="Magyar &#183; K&#233;tnyelvű">Hungarian · Bilingual</li>
+          <li data-es="Inglés · B2 (Cambridge First)" data-de="Englisch &#183; B2 (Cambridge First)" data-hu="Angol &#183; B2 (Cambridge First)">English · B2 (Cambridge First)</li>
+          <li data-es="Alemán · Básico" data-de="Deutsch &#183; Grundkenntnisse" data-hu="N&#233;met &#183; Kezdő">German · Beginner</li>
+          <li data-es="Francés · A2" data-de="Franz&#246;sisch &#183; A2" data-hu="Francia &#183; A2">French · A2</li>
+        </ul>
       </div>
-      <div>
-        <form class="contact-form" id="contactForm">
-          <div class="form-field"><label class="form-label" id="form-label-name">Name</label><input class="form-input" type="text" name="name" id="form-name" required></div>
-          <div class="form-field"><label class="form-label" id="form-label-email">Email</label><input class="form-input" type="email" name="email" id="form-email" required></div>
-          <div class="form-field"><label class="form-label" id="form-label-msg">Message</label><textarea class="form-textarea" name="message" id="form-message" required></textarea></div>
-          <button type="submit" class="form-submit" id="form-submit">Send message</button>
-          <p class="form-success" id="form-success">✓ Message sent successfully.</p>
-        </form>
+    </section>
+
+    <section class="wrap section contact" id="contact">
+      <h2 data-es="Contacto" data-de="Kontakt" data-hu="Kapcsolat">Contact</h2>
+      <p data-es="Vivo en Berlín y estoy abierto a oportunidades en automatización, datos y soluciones de IA." data-de="Ich lebe in Berlin und bin offen f&#252;r Stellen in Automatisierung, Daten und KI-L&#246;sungen." data-hu="Berlinben &#233;lek, &#233;s nyitott vagyok automatiz&#225;l&#225;si, adatfeldolgoz&#225;si &#233;s MI-megold&#225;sokkal kapcsolatos &#225;ll&#225;sokra.">I’m based in Berlin and open to roles in automation, data and AI solutions.</p>
+      <div class="actions">
+        <a class="button primary" href="mailto:lopezagardi@gmail.com" data-es="Escríbeme" data-de="E-Mail schreiben" data-hu="&#205;rj e-mailt">Email me</a>
+        <a class="button" href="https://www.linkedin.com/in/christian-l%C3%B3pez-agardi-957240212/">LinkedIn</a>
+        <a class="button" id="contact-cv" href="resume.pdf" download data-es="Descargar CV" data-de="Lebenslauf herunterladen" data-hu="&#214;n&#233;letrajz let&#246;lt&#233;se">Download CV</a>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <hr class="full-divider">
-
-  <section id="meeting" class="reveal" style="padding-top:4rem;">
-    <p class="section-label" id="label-meeting">Schedule</p>
-    <h2 class="section-title" id="title-meeting">Book a <em>meeting.</em></h2>
-    <div class="section-line"></div>
-    <div class="calendly-wrap">
-      <div class="calendly-inline-widget" data-url="https://calendly.com/lopezagardi/meeting-with-christian-lopez-agardi" style="min-width:320px;height:700px;"></div>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 Christian López Agardi</p>
-  </footer>
-
-  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-
-  <script>
-  function toggleTheme(){const h=document.documentElement,d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');document.getElementById('themeBtn').textContent=d?'🌑 Dark':'☀ Light';}
-  function toggleLang(e){e.stopPropagation();document.getElementById('langDropdown').classList.toggle('open');}
-  document.addEventListener('click',()=>document.getElementById('langDropdown').classList.remove('open'));
-  function toggleMenu(){document.getElementById('nav-links').classList.toggle('open');}
-  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});
-  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-  document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();const d=new FormData(this);fetch('https://formsubmit.co/ajax/lopezagardi@gmail.com',{method:'POST',body:d}).then(r=>{if(r.ok){document.getElementById('form-success').style.display='block';this.reset();}}).catch(()=>{});});
-
-
-  const T={
-      en:{
-          flag:'https://flagcdn.com/gb.svg',
-          navAbout:'About',
-          navBuild:'What I Build',
-          navSkills:'Skills',
-          navExp:'Experience',
-          navProj:'Projects',
-          navContact:'Contact',
-
-          eyebrow:'Available · Open to work',
-          heroTitle:'Computer Engineering & Business · IT · Software · Automation',
-          btnResume:'Download CV',
-          btnContact:'Get in touch',
-
-          labelAbout:'About',
-          titleAbout:'Practical technology for <em>real problems.</em>',
-          aboutText:'<p>I have a background in <strong>Computer Engineering and Business Administration</strong>, combining technical knowledge with a business oriented approach to problem solving. My experience includes Python automation, data processing and application development, with a focus on practical solutions and workflow improvements.</p><p>My current learning focus is <strong>AI Solutions and Workflow Automation</strong>. I am strengthening my skills in AI applications, APIs, LLMs and automation tools through structured learning and independent projects, with the goal of applying these technologies to real business problems.</p><p>At INHUB, I gained hands on experience with <strong>Python based data pipelines, web scraping, ETL workflows and MySQL</strong>. I have also worked on application development through PawLife. These experiences have helped me develop a structured approach to troubleshooting, understanding requirements and turning them into technical solutions.</p><p>I am curious, quick to learn new tools and motivated by practical problem solving. Based in Berlin, I am interested in opportunities where I can contribute to reliable IT systems, software improvements and process automation while continuing to grow professionally.</p>',
-
-          stat1:'Years in data automation (INHUB)',
-          stat2:'Degrees: CS + Business',
-          stat3:'Languages spoken',
-          stat4:'Certifications',
-
-          labelBuild:'What I Build',
-          titleBuild:'From technical skills to <em>useful solutions.</em>',
-          build1Title:'Automation & Data',
-          build1Desc:'Build Python-based data workflows and explore ways to reduce repetitive manual work.',
-          build2Title:'Software & IT Solutions',
-          build2Desc:'Develop application projects, troubleshoot technical issues and turn practical requirements into software improvements.',
-          build3Title:'AI Solutions',
-          build3Desc:'Explore practical uses of AI, APIs and workflow automation through independent learning and projects.',
-
-          labelSkills:'Skills',
-          titleSkills:'Technical <em>toolkit.</em>',
-          skillT1:'Automation & AI',
-          skillT2:'Programming',
-          skillT3:'Data & Business Intelligence',
-          skillT4:'Business & Strategy',
-
-          labelExp:'Experience',
-          titleExp:'Work & <em>experience.</em>',
-          exp0Role:'Data & Automation Engineer',
-          exp0Bullets:[
-            'Built automated Python data pipelines using Selenium and BeautifulSoup to extract, process and structure data from multiple web sources and file formats.',
-            'Designed ETL workflows to clean, transform and standardize large datasets used in AI driven forecasting and business analysis.',
-            'Automated recurring data collection and processing workflows running on remote servers, eliminating manual intervention and improving reliability of daily operations.',
-            'Integrated automated data pipelines with MySQL databases and Excel reporting systems, maintaining continuously updated historical datasets for business decision making.',
-            'Worked across technical and business contexts, translating changing requirements into practical data and automation solutions and coordinating with management, clients and technical teams.'
-          ],
-          exp1Company:'Exchange year — Business Administration',
-          exp1Bullet:'International academic experience in Berlin, deepening business management knowledge and expanding multicultural perspective. Foundation for current Berlin base.',
-
-          labelProj:'Projects',
-          titleProj:'Things I\'ve <em>built.</em>',
-          proj1Name:'Automated Data Pipeline',
-          proj1Desc:'Engineered a daily automated pipeline extracting structured data from multiple web sources using Python. Eliminated manual processing, centralized multi-year data into MySQL, and improved decision-making speed and accuracy for the business team.',
-          proj2Name:'PawLife — AI Mobile App',
-          proj2Desc:'Hybrid mobile app focused on pet wellbeing, featuring AI-personalized health plans. Architected the full data layer with Firebase Firestore. Solely responsible for both full-stack technical development and end-to-end business strategy including financial projections and go-to-market plan.',
-          proj3Name:'Power BI Sales Dashboard',
-          proj3Desc:'Interactive BI dashboard with dynamic KPI tracking, DAX measures and drill-through reports. Built as part of the Microsoft Power BI Professional Certificate.',
-          proj4Name:'ML Predictive Analysis',
-          proj4Desc:'Predictive model applying Machine Learning fundamentals from Andrew Ng\'s specialization to a real business dataset — classification, regression and model evaluation.',
-          projNote:'AI and workflow-automation projects are independent learning projects and are being developed and validated.',
-
-          labelCert:'Certifications',
-          titleCert:'Always <em>learning.</em>',
-          cert1:'No-Code AI Agent Builder (n8n)',
-          cert2:'Microsoft Power BI Data Analyst Professional Certificate',
-          cert3:'Machine Learning Specialization',
-          cert4:'First Certificate in English (B2)',
-          cert5:'Python Programming Fundamentals Specialization',
-          cert6:'AI Automation Engineer with n8n',
-          badgeProgress:'In progress',
-          badgePlanned:'Planned',
-          badgeFinished:'Completed',
-
-          labelLang:'Languages',
-          titleLang:'Speaking your <em>language.</em>',
-          lang1:'Spanish',
-          lang1l:'Native',
-          lang2:'Hungarian',
-          lang2l:'Bilingual',
-          lang3:'English',
-          lang3l:'B2 – Cambridge First',
-          lang4:'German',
-          lang4l:'A2',
-          lang5:'French',
-          lang5l:'A2',
-
-          labelContact:'Contact',
-          titleContact:'Let\'s <em>talk.</em>',
-          contactIntro:'I am interested in opportunities in IT, software development, technical operations and automation. I enjoy solving practical problems, learning new tools and improving how systems and processes work. My long-term goal is to grow into AI Solutions Engineering by building practical experience with software, integrations and AI technologies.',
-          cvLink:'Download CV',
-          formLabelName:'Name',
-          formLabelEmail:'Email',
-          formLabelMsg:'Message',
-          formSubmit:'Send message',
-          formSuccess:'✓ Message sent successfully.',
-          labelMeeting:'Schedule',
-          titleMeeting:'Book a <em>meeting.</em>'
-      },
-
-      es:{
-          flag:'https://flagcdn.com/es.svg',
-          navAbout:'Sobre mí',
-          navBuild:'Lo que construyo',
-          navSkills:'Habilidades',
-          navExp:'Experiencia',
-          navProj:'Proyectos',
-          navContact:'Contacto',
-
-          eyebrow:'Disponible para trabajar',
-          heroTitle:'Ingeniería Informática y ADE · IT · Software · Automatización',
-          btnResume:'Descargar CV',
-          btnContact:'Contáctame',
-
-          labelAbout:'Sobre mí',
-          titleAbout:'Sistemas que <em>funcionan solos.</em>',
-          aboutText:'<p>Tengo formación en <strong>Ingeniería Informática y Administración y Dirección de Empresas</strong>, combinando conocimientos técnicos con una perspectiva orientada al negocio. Mi experiencia incluye automatización con Python, procesamiento de datos y desarrollo de software, con un enfoque práctico en la resolución de problemas y la mejora de procesos.</p><p>Actualmente estoy desarrollando mis competencias en <strong>AI Solutions y automatización de workflows</strong>. Estoy profundizando en aplicaciones de IA, APIs, LLMs y herramientas de automatización mediante formación y proyectos independientes, con el objetivo de aplicar estas tecnologías a problemas reales de negocio.</p><p>En INHUB adquirí experiencia práctica con <strong>pipelines de datos en Python, web scraping, procesos ETL y MySQL</strong>. También he trabajado en desarrollo de aplicaciones a través de PawLife. Estas experiencias me han ayudado a desarrollar un enfoque estructurado para investigar problemas, comprender requisitos y convertirlos en soluciones técnicas.</p><p>Soy una persona curiosa, aprendo rápido y disfruto resolviendo problemas prácticos. Actualmente en Berlín, busco oportunidades en las que pueda contribuir al buen funcionamiento de sistemas IT, mejorar aplicaciones y automatizar procesos mientras sigo creciendo profesionalmente.</p>',
-
-          stat1:'Años en automatización de datos (INHUB)',
-          stat2:'Titulaciones: Ing. + ADE',
-          stat3:'Idiomas hablados',
-          stat4:'Certificaciones activas',
-
-          labelBuild:'Lo que construyo',
-          titleBuild:'Convirtiendo problemas en <em>sistemas.</em>',
-          build1Title:'Automatización y datos',
-          build1Desc:'Desarrollo flujos de trabajo con Python y exploro formas de reducir tareas manuales repetitivas.',
-          build2Title:'Software y soluciones IT',
-          build2Desc:'Trabajo en proyectos de aplicaciones, investigo problemas técnicos y convierto necesidades prácticas en mejoras de software.',
-          build3Title:'AI Solutions',
-          build3Desc:'Exploro aplicaciones prácticas de IA, APIs y automatización mediante formación y proyectos independientes.',
-
-          labelSkills:'Habilidades',
-          titleSkills:'<em>Herramientas</em> técnicas.',
-          skillT1:'Automatización & IA',
-          skillT2:'Programación',
-          skillT3:'Datos & Business Intelligence',
-          skillT4:'Negocio & Estrategia',
-
-          labelExp:'Experiencia',
-          titleExp:'Trabajo y <em>experiencia.</em>',
-          exp0Role:'Data & Automation Engineer',
-          exp0Bullets:[
-              'Construí pipelines de web scraping en Python (Selenium, BeautifulSoup) que extraían datos estructurados de múltiples fuentes a diario, totalmente automatizados.',
-              'Diseñé flujos de almacenamiento automatizados que alimentaban bases de datos MySQL e informes en Excel, centralizando datasets históricos en una única fuente de verdad.',
-              'Mejoré la eficiencia del procesamiento de datos eliminando pasos manuales y reduciendo el tiempo de respuesta para decisiones basadas en datos.',
-              'Lideré proyectos transversales: definición de alcance, coordinación y seguimiento de KPIs.'
-          ],
-          exp1Company:'Año de intercambio — Administración de Empresas',
-          exp1Bullet:'Experiencia académica internacional en Berlín, ampliando conocimientos en gestión empresarial y perspectiva multicultural.',
-
-          labelProj:'Proyectos',
-          titleProj:'Cosas que he <em>construido.</em>',
-          proj1Name:'Pipeline de datos automatizado',
-          proj1Desc:'Pipeline diario automatizado que extraía datos estructurados de múltiples fuentes web con Python. Eliminó el procesamiento manual, centralizó datos históricos en MySQL y mejoró la velocidad de toma de decisiones.',
-          proj2Name:'PawLife — App móvil con IA',
-          proj2Desc:'App móvil híbrida orientada al bienestar de mascotas con planes de salud personalizados por IA. Arquitectura completa de datos con Firebase Firestore. Responsable único del desarrollo técnico y la estrategia de negocio completa.',
-          proj3Name:'Dashboard de ventas en Power BI',
-          proj3Desc:'Dashboard BI interactivo con KPIs dinámicos, medidas DAX e informes drill-through. Desarrollado como parte del certificado profesional de Microsoft Power BI.',
-          proj4Name:'Análisis predictivo con ML',
-          proj4Desc:'Modelo predictivo aplicando fundamentos de Machine Learning de la especialización de Andrew Ng a un dataset real de negocio.',
-          projNote:'Los proyectos de AI Automation se encuentran actualmente en desarrollo. El dashboard de Power BI y el análisis de ML son piezas de portfolio de certificaciones.',
-
-          labelCert:'Certificaciones',
-          titleCert:'Siempre <em>aprendiendo.</em>',
-          cert1:'No-Code AI Agent Builder (n8n)',
-          cert2:'Microsoft Power BI Data Analyst Professional Certificate',
-          cert3:'Machine Learning Specialization',
-          cert4:'First Certificate in English (B2)',
-          cert5:'Python Programming Fundamentals Specialization',
-          cert6:'AI Automation Engineer with n8n',
-          badgeProgress:'En progreso',
-          badgePlanned:'Planificado',
-          badgeFinished:'Completado',
-
-          labelLang:'Idiomas',
-          titleLang:'Hablo tu <em>idioma.</em>',
-          lang1:'Español',
-          lang1l:'Nativo',
-          lang2:'Húngaro',
-          lang2l:'Bilingüe',
-          lang3:'Inglés',
-          lang3l:'B2 – Cambridge First',
-          lang4:'Alemán',
-          lang4l:'A2',
-          lang5:'Francés',
-          lang5l:'A2',
-
-          labelContact:'Contacto',
-          titleContact:'Hablemos.',
-          contactIntro:'Estoy interesado en oportunidades relacionadas con IT, desarrollo de software, operaciones técnicas y automatización. Me gusta resolver problemas prácticos, aprender herramientas nuevas y mejorar el funcionamiento de sistemas y procesos. Mi objetivo a largo plazo es crecer hacia AI Solutions Engineering adquiriendo experiencia práctica con software, integraciones y tecnologías de IA.',
-          cvLink:'Descargar CV',
-          formLabelName:'Nombre',
-          formLabelEmail:'Email',
-          formLabelMsg:'Mensaje',
-          formSubmit:'Enviar mensaje',
-          formSuccess:'✓ Mensaje enviado correctamente.',
-          labelMeeting:'Agenda',
-          titleMeeting:'Reserva una <em>reunión.</em>'
-      },
-
-      hu:{
-          flag:'https://flagcdn.com/hu.svg',
-          navAbout:'Rólam',
-          navBuild:'Amit építek',
-          navSkills:'Képességek',
-          navExp:'Tapasztalat',
-          navProj:'Projektek',
-          navContact:'Kapcsolat',
-
-          eyebrow:'Azonnal elérhető',
-          heroTitle:'Informatika és üzleti menedzsment · Szoftver · Automatizálás',
-          btnResume:'CV letöltése',
-          btnContact:'Kapcsolatfelvétel',
-
-          labelAbout:'Rólam',
-          titleAbout:'Rendszerek, amelyek <em>önműködnek.</em>',
-          aboutText:'<p>Informatikai és üzleti tanulmányokra épülő háttérrel rendelkezem, és a technikai tudást üzleti szemléletű problémamegoldással ötvözöm. Tapasztalatom kiterjed a Python automatizálásra, adatfeldolgozásra és alkalmazásfejlesztésre, gyakorlati megoldásokra és folyamatfejlesztésre összpontosítva.</p><p>Jelenleg az <strong>AI Solutions és a workflow automatizálás</strong> területén fejlesztem a tudásomat. Képzésekkel és önálló projektekkel mélyítem ismereteimet az MI alkalmazások, API-k, LLM-ek és automatizálási eszközök terén.</p><p>Az INHUB-nál gyakorlati tapasztalatot szereztem <strong>Python alapú adatpipeline okkal, web scrapinggel, ETL folyamatokkal és MySQL-lel</strong>. A PawLife keretében alkalmazásfejlesztéssel is foglalkoztam. Ezek a tapasztalatok segítettek a technikai problémák strukturált vizsgálatában és az igények működő megoldásokká alakításában.</p><p>Kíváncsi vagyok, gyorsan tanulok új eszközöket, és szeretek gyakorlati problémákat megoldani. Berlinben élek, és olyan lehetőségeket keresek, ahol hozzájárulhatok megbízható IT rendszerekhez, szoftverfejlesztéshez és folyamat-automatizáláshoz.</p>',
-
-          stat1:'Év adatautomatizálásban (INHUB)',
-          stat2:'Diploma: Informatika + Közgazd.',
-          stat3:'Beszélt nyelv',
-          stat4:'Aktív tanúsítvány',
-
-          labelBuild:'Amit építek',
-          titleBuild:'Problémákból <em>rendszereket.</em>',
-          build1Title:'Automatizálás és adatok',
-          build1Desc:'Python-alapú adatfolyamatokat készítek, és a repetitív manuális munka csökkentésén dolgozom.',
-          build2Title:'Szoftver és IT-megoldások',
-          build2Desc:'Alkalmazásprojekteken dolgozom, technikai problémákat vizsgálok, és gyakorlati igényeket szoftveres fejlesztésekké alakítok.',
-          build3Title:'AI-megoldások',
-          build3Desc:'MI-, API- és workflow-automatizálási lehetőségeket vizsgálok önálló tanulással és projektekkel.',
-
-          labelSkills:'Képességek',
-          titleSkills:'Technikai <em>eszköztár.</em>',
-          skillT1:'Automatizálás & MI',
-          skillT2:'Programozás',
-          skillT3:'Adat & Business Intelligence',
-          skillT4:'Üzlet & Stratégia',
-
-          labelExp:'Tapasztalat',
-          titleExp:'Munka és <em>tapasztalat.</em>',
-          exp0Role:'Adat & Automatizálási Fejlesztő',
-          exp0Bullets:[
-              'Python-alapú web scraping pipeline-okat építettem (Selenium, BeautifulSoup), amelyek napi szinten strukturált adatokat nyernek ki több forrásból — teljesen automatizálva.',
-              'Automatizált tároló munkafolyamatokat terveztem MySQL adatbázisokhoz és Excel riportokhoz, több éves historikus adatot egyetlen lekérdezhető forrásba centralizálva.',
-              'Javítottam az adatfeldolgozás hatékonyságát a redundáns manuális lépések kiküszöbölésével.',
-              'Keresztfunkcionális projekteket vezettem: hatókör meghatározás, feladat-koordináció és KPI-követés.'
-          ],
-          exp1Company:'Csereév — Üzleti Adminisztráció',
-          exp1Bullet:'Nemzetközi akadémiai tapasztalat Berlinben, üzleti ismeretek bővítése és multikulturális perspektíva kialakítása.',
-
-          labelProj:'Projektek',
-          titleProj:'Amit <em>megépítettem.</em>',
-          proj1Name:'Automatizált adatpipeline',
-          proj1Desc:'Napi automatizált pipeline Python segítségével, amely strukturált adatokat nyer ki több webes forrásból. Megszüntette a manuális feldolgozást és centralizálta a historikus adatokat MySQL-be.',
-          proj2Name:'PawLife — MI-alapú mobilapp',
-          proj2Desc:'Hibrid mobilapp kisállatok jóllétéhez MI-alapú személyre szabott egészségügyi tervekkel. Firebase Firestore adatréteg architektúra. Egyedüli felelős a teljes technikai fejlesztésért és az üzleti stratégiáért.',
-          proj3Name:'Power BI értékesítési dashboard',
-          proj3Desc:'Interaktív BI dashboard dinamikus KPI-követéssel, DAX mértékekkel és drill-through riportokkal.',
-          proj4Name:'ML prediktív elemzés',
-          proj4Desc:'Prediktív modell Andrew Ng ML specializációjának alapjaival valós üzleti adathalmazon.',
-          projNote:'Az AI Automation projektek jelenleg fejlesztés alatt állnak. A Power BI dashboard és az ML elemzés tanúsítványi portfólió-darabok.',
-
-          labelCert:'Tanúsítványok',
-          titleCert:'Mindig <em>tanulok.</em>',
-          cert1:'No-Code AI Agent Builder (n8n)',
-          cert2:'Microsoft Power BI Data Analyst Professional Certificate',
-          cert3:'Machine Learning Specializáció',
-          cert4:'First Certificate in English (B2)',
-          cert5:'Python Programming Fundamentals Specializáció',
-          cert6:'AI Automation Engineer with n8n',
-          badgeProgress:'Folyamatban',
-          badgePlanned:'Tervezett',
-          badgeFinished:'Teljesítve',
-
-          labelLang:'Nyelvek',
-          titleLang:'A te <em>nyelveden</em> beszélek.',
-          lang1:'Spanyol',
-          lang1l:'Anyanyelvi',
-          lang2:'Magyar',
-          lang2l:'Kétnyelvű',
-          lang3:'Angol',
-          lang3l:'B2 – Cambridge First',
-          lang4:'Német',
-          lang4l:'A2',
-          lang5:'Francia',
-          lang5l:'A2',
-
-          labelContact:'Kapcsolat',
-          titleContact:'Beszéljünk.',
-          contactIntro:'IT, szoftverfejlesztési, technikai üzemeltetési és automatizálási lehetőségek érdekelnek. Szeretek gyakorlati problémákat megoldani, új eszközöket tanulni és rendszereket, folyamatokat fejleszteni. Hosszú távú célom az AI Solutions Engineering irányába fejlődni szoftveres, integrációs és MI-technológiákkal szerzett tapasztalattal.',
-          cvLink:'CV letöltése',
-          formLabelName:'Név',
-          formLabelEmail:'Email',
-          formLabelMsg:'Üzenet',
-          formSubmit:'Üzenet küldése',
-          formSuccess:'✓ Üzenet sikeresen elküldve.',
-          labelMeeting:'Időpontfoglalás',
-          titleMeeting:'Foglalj <em>időpontot.</em>'
-      },
-
-      de:{
-          flag:'https://flagcdn.com/de.svg',
-          navAbout:'Über mich',
-          navBuild:'Was ich baue',
-          navSkills:'Fähigkeiten',
-          navExp:'Erfahrung',
-          navProj:'Projekte',
-          navContact:'Kontakt',
-
-          eyebrow:'Sofort verfügbar',
-          heroTitle:'Informatik & BWL · IT · Software · Automatisierung',
-          btnResume:'CV herunterladen',
-          btnContact:'Kontakt aufnehmen',
-
-          labelAbout:'Über mich',
-          titleAbout:'Systeme, die <em>sich selbst steuern.</em>',
-          aboutText:'<p>Ich habe einen Hintergrund in <strong>Informatik und Betriebswirtschaftslehre</strong> und verbinde technisches Wissen mit einer praxis- und geschäftsorientierten Herangehensweise an Probleme. Meine Erfahrung umfasst Python-Automatisierung, Datenverarbeitung und Anwendungsentwicklung mit Fokus auf praktische Lösungen und bessere Workflows.</p><p>Derzeit erweitere ich meine Kenntnisse in <strong>AI Solutions und Workflow-Automatisierung</strong>. Durch Weiterbildung und eigene Projekte beschäftige ich mich intensiver mit KI-Anwendungen, APIs, LLMs und Automatisierungstools, um diese Technologien auf reale Geschäftsprobleme anzuwenden.</p><p>Bei INHUB sammelte ich praktische Erfahrung mit <strong>Python-Datenpipelines, Web Scraping, ETL-Workflows und MySQL</strong>. Außerdem habe ich im Rahmen von PawLife an der Anwendungsentwicklung gearbeitet. Dadurch habe ich einen strukturierten Ansatz zur Fehlersuche, Anforderungsanalyse und Umsetzung technischer Lösungen entwickelt.</p><p>Ich lerne schnell, arbeite mich gern in neue Tools ein und löse praktische Probleme. Ich lebe in Berlin und interessiere mich für Positionen, in denen ich zu zuverlässigen IT-Systemen, Softwareverbesserungen und Prozessautomatisierung beitragen und mich fachlich weiterentwickeln kann.</p>',
-
-          stat1:'Jahre Datenautomatisierung (INHUB)',
-          stat2:'Abschlüsse: Informatik + BWL',
-          stat3:'Gesprochene Sprachen',
-          stat4:'Aktive Zertifizierungen',
-
-          labelBuild:'Was ich baue',
-          titleBuild:'Probleme in <em>Systeme verwandeln.</em>',
-          build1Title:'Automatisierung & Daten',
-          build1Desc:'Python-basierte Datenworkflows entwickeln und repetitive manuelle Aufgaben reduzieren.',
-          build2Title:'Software & IT-Lösungen',
-          build2Desc:'Anwendungsprojekte entwickeln, technische Probleme untersuchen und praktische Anforderungen in Softwareverbesserungen umsetzen.',
-          build3Title:'KI-Lösungen',
-          build3Desc:'Praktische Anwendungen von KI, APIs und Workflow-Automatisierung durch eigene Projekte und Weiterbildung erkunden.',
-
-          labelSkills:'Fähigkeiten',
-          titleSkills:'Technisches <em>Werkzeug.</em>',
-          skillT1:'Automatisierung & KI',
-          skillT2:'Programmierung',
-          skillT3:'Daten & Business Intelligence',
-          skillT4:'Business & Strategie',
-
-          labelExp:'Erfahrung',
-          titleExp:'Arbeit & <em>Erfahrung.</em>',
-          exp0Role:'Data & Automation Engineer',
-          exp0Bullets:[
-              'Python-basierte Web-Scraping-Pipelines (Selenium, BeautifulSoup) entwickelt, die täglich strukturierte Daten aus mehreren Quellen extrahieren — vollautomatisiert.',
-              'Automatisierte Speicher-Workflows für MySQL-Datenbanken und Excel-Berichte entworfen, jahrelange historische Daten in eine einzige abfragbare Quelle zentralisiert.',
-              'Datenverarbeitungseffizienz durch Eliminierung redundanter manueller Schritte verbessert.',
-              'Kleine abteilungsübergreifende Projekte geleitet: Umfangsdefinition, Aufgabenkoordination und KPI-Tracking.'
-          ],
-          exp1Company:'Austauschjahr — Betriebswirtschaftslehre',
-          exp1Bullet:'Internationales akademisches Erlebnis in Berlin, Vertiefung des betriebswirtschaftlichen Wissens und Erweiterung der multikulturellen Perspektive.',
-
-          labelProj:'Projekte',
-          titleProj:'Was ich <em>gebaut</em> habe.',
-          proj1Name:'Automatisierte Datenpipeline',
-          proj1Desc:'Tägliche automatisierte Pipeline zur Extraktion strukturierter Daten aus mehreren Webquellen mit Python. Manuellen Verarbeitungsaufwand eliminiert und historische Daten in MySQL zentralisiert.',
-          proj2Name:'PawLife — KI-Mobil-App',
-          proj2Desc:'Hybride Mobile-App für Haustierwohl mit KI-personalisierten Gesundheitsplänen. Vollständige Datenschicht mit Firebase Firestore. Allein verantwortlich für technische Entwicklung und Geschäftsstrategie.',
-          proj3Name:'Power BI Vertriebs-Dashboard',
-          proj3Desc:'Interaktives BI-Dashboard mit dynamischem KPI-Tracking, DAX-Measures und Drill-Through-Berichten.',
-          proj4Name:'ML Prognoseanalyse',
-          proj4Desc:'Prädiktives Modell mit ML-Grundlagen aus Andrew Ngs Spezialisierung auf einen echten Geschäftsdatensatz angewendet.',
-          projNote:'Die AI-Automation-Projekte befinden sich derzeit in Entwicklung. Power-BI-Dashboard und ML-Analyse sind Zertifizierungs-Portfolio-Stücke.',
-
-          labelCert:'Zertifizierungen',
-          titleCert:'Immer am <em>Lernen.</em>',
-          cert1:'No-Code AI Agent Builder (n8n)',
-          cert2:'Microsoft Power BI Data Analyst Professional Certificate',
-          cert3:'Machine Learning Specialization',
-          cert4:'First Certificate in English (B2)',
-          cert5:'Python Programming Fundamentals Specialization',
-          cert6:'AI Automation Engineer with n8n',
-          badgeProgress:'In Bearbeitung',
-          badgePlanned:'Geplant',
-          badgeFinished:'Abgeschlossen',
-
-          labelLang:'Sprachen',
-          titleLang:'Ich spreche deine <em>Sprache.</em>',
-          lang1:'Spanisch',
-          lang1l:'Muttersprache',
-          lang2:'Ungarisch',
-          lang2l:'Zweisprachig',
-          lang3:'Englisch',
-          lang3l:'B2 – Cambridge First',
-          lang4:'Deutsch',
-          lang4l:'A2',
-          lang5:'Französisch',
-          lang5l:'A2',
-
-          labelContact:'Kontakt',
-          titleContact:'Lass uns <em>reden.</em>',
-          contactIntro:'Ich interessiere mich für Möglichkeiten in IT, Softwareentwicklung, technischem Betrieb und Automatisierung. Ich löse gern praktische Probleme, lerne neue Tools und verbessere Systeme und Prozesse. Langfristig möchte ich mich in Richtung AI Solutions Engineering entwickeln und praktische Erfahrung mit Software, Integrationen und KI-Technologien sammeln.',
-          cvLink:'CV herunterladen',
-          formLabelName:'Name',
-          formLabelEmail:'E-Mail',
-          formLabelMsg:'Nachricht',
-          formSubmit:'Nachricht senden',
-          formSuccess:'✓ Nachricht erfolgreich gesendet.',
-          labelMeeting:'Termin',
-          titleMeeting:'Termin <em>buchen.</em>'
-      }
-  };
-
-
-  function setLanguage(lang){
-    const t=T[lang]; if(!t)return;
-    document.getElementById('current-flag').src=t.flag;
-    document.getElementById('langDropdown').classList.remove('open');
-    document.getElementById('nav-about').textContent=t.navAbout;
-    document.getElementById('nav-build').textContent=t.navBuild;
-    document.getElementById('nav-skills').textContent=t.navSkills;
-    document.getElementById('nav-experience').textContent=t.navExp;
-    document.getElementById('nav-projects').textContent=t.navProj;
-    document.getElementById('nav-contact').textContent=t.navContact;
-    document.getElementById('eyebrow-text').textContent=t.eyebrow;
-    document.getElementById('hero-title').textContent=t.heroTitle;
-    document.getElementById('btn-resume').innerHTML='<i class="fas fa-download"></i> '+t.btnResume;
-    document.getElementById('btn-contact-hero').innerHTML='<i class="fas fa-paper-plane"></i> '+t.btnContact;
-    document.getElementById('label-about').textContent=t.labelAbout;
-    document.getElementById('title-about').innerHTML=t.titleAbout;
-    document.getElementById('about-text').innerHTML=t.aboutText;
-    document.getElementById('stat1').textContent=t.stat1;
-    document.getElementById('stat2').textContent=t.stat2;
-    document.getElementById('stat3').textContent=t.stat3;
-    document.getElementById('stat4').textContent=t.stat4;
-
-    document.getElementById('label-build').textContent=t.labelBuild;
-    document.getElementById('title-build').innerHTML=t.titleBuild;
-    document.getElementById('build1-title').textContent=t.build1Title;
-    document.getElementById('build1-desc').textContent=t.build1Desc;
-    document.getElementById('build2-title').textContent=t.build2Title;
-    document.getElementById('build2-desc').textContent=t.build2Desc;
-    document.getElementById('build3-title').textContent=t.build3Title;
-    document.getElementById('build3-desc').textContent=t.build3Desc;
-
-    document.getElementById('label-skills').textContent=t.labelSkills;
-    document.getElementById('title-skills').innerHTML=t.titleSkills;
-    document.getElementById('skill-t1').textContent=t.skillT1;
-    document.getElementById('skill-t2').textContent=t.skillT2;
-    document.getElementById('skill-t3').textContent=t.skillT3;
-    document.getElementById('skill-t4').textContent=t.skillT4;
-    document.getElementById('label-exp').textContent=t.labelExp;
-    document.getElementById('title-exp').innerHTML=t.titleExp;
-    document.getElementById('exp0-role').textContent=t.exp0Role;
-    document.getElementById('exp0-bullets').innerHTML=t.exp0Bullets.map(b=>`<li>${b}</li>`).join('');
-    document.getElementById('exp1-company').textContent=t.exp1Company;
-    document.getElementById('exp1-bullet').textContent=t.exp1Bullet;
-    document.getElementById('label-proj').textContent=t.labelProj;
-    document.getElementById('title-proj').innerHTML=t.titleProj;
-    document.getElementById('proj1-name').textContent=t.proj1Name;
-    document.getElementById('proj1-desc').textContent=t.proj1Desc;
-    document.getElementById('proj2-name').textContent=t.proj2Name;
-    document.getElementById('proj2-desc').textContent=t.proj2Desc;
-    document.getElementById('proj3-name').textContent=t.proj3Name;
-    document.getElementById('proj3-desc').textContent=t.proj3Desc;
-    document.getElementById('proj4-name').textContent=t.proj4Name;
-    document.getElementById('proj4-desc').textContent=t.proj4Desc;
-    document.getElementById('proj-note').textContent=t.projNote;
-    document.getElementById('label-cert').textContent=t.labelCert;
-    document.getElementById('title-cert').innerHTML=t.titleCert;
-    document.getElementById('cert1-name').textContent=t.cert1;
-    document.getElementById('cert2-name').textContent=t.cert2;
-    document.getElementById('cert3-name').textContent=t.cert3;
-    document.getElementById('cert4-name').textContent=t.cert4;
-    document.getElementById('cert5-name').textContent=t.cert5;
-    document.getElementById('cert6-name').textContent=t.cert6;
-    document.getElementById('badge-progress').textContent=t.badgeProgress;
-    document.getElementById('badge-planned').textContent=t.badgePlanned;
-    document.getElementById('badge-finished').textContent=t.badgeFinished;
-    document.getElementById('badge-finished2').textContent=t.badgeFinished;
-    document.getElementById('label-lang').textContent=t.labelLang;
-    document.getElementById('title-lang').innerHTML=t.titleLang;
-    document.getElementById('lang1-name').textContent=t.lang1;
-    document.getElementById('lang1-level').textContent=t.lang1l;
-    document.getElementById('lang2-name').textContent=t.lang2;
-    document.getElementById('lang2-level').textContent=t.lang2l;
-    document.getElementById('lang3-name').textContent=t.lang3;
-    document.getElementById('lang3-level').textContent=t.lang3l;
-    document.getElementById('lang4-name').textContent=t.lang4;
-    document.getElementById('lang4-level').textContent=t.lang4l;
-    document.getElementById('lang5-name').textContent=t.lang5;
-    document.getElementById('lang5-level').textContent=t.lang5l;
-    document.getElementById('label-contact').textContent=t.labelContact;
-    document.getElementById('title-contact').innerHTML=t.titleContact;
-    document.getElementById('contact-intro').textContent=t.contactIntro;
-    document.getElementById('cv-link-text').textContent=t.cvLink;
-    document.getElementById('form-label-name').textContent=t.formLabelName;
-    document.getElementById('form-label-email').textContent=t.formLabelEmail;
-    document.getElementById('form-label-msg').textContent=t.formLabelMsg;
-    document.getElementById('form-submit').textContent=t.formSubmit;
-    document.getElementById('form-success').textContent=t.formSuccess;
-    document.getElementById('label-meeting').textContent=t.labelMeeting;
-    document.getElementById('title-meeting').innerHTML=t.titleMeeting;
-  }
-  window.onload=()=>setLanguage('en');
-  </script>
+  <footer class="wrap">© 2026 Christian López Agardi</footer>
 </body>
 </html>
