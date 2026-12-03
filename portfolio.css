@@ -114,3 +114,5 @@ footer { padding-block: 1.75rem; color: var(--muted); border-top: 1px solid var(
 
 .pawlife-preview { margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; }
 .pawlife-preview img { width: 7rem; height: auto; border-radius: .6rem; }
+
+.energy-credential { font-size: .9rem; color: var(--muted); }
