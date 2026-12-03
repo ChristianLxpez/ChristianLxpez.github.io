@@ -116,3 +116,8 @@ footer { padding-block: 1.75rem; color: var(--muted); border-top: 1px solid var(
 .pawlife-preview img { width: 7rem; height: auto; border-radius: .6rem; }
 
 .energy-credential { font-size: .9rem; color: var(--muted); }
+
+.certification-list { display: grid; gap: .75rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.certification-list li + li { margin-top: 0; }
+.certification-list strong { color: var(--ink); }
+.certification-topics { display: block; font-size: .88rem; }
